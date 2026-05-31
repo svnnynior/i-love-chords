@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0e0a07;
+  }
+
+  body {
+    @apply font-body text-ivory antialiased;
+    background-color: #0e0a07;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .hairline {
+    @apply border-hairline border-t;
+  }
+  .card {
+    @apply bg-surface rounded-2xl border border-hairline;
+  }
+  .chip {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-medium border border-hairline text-ivory/80 transition-colors;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .chip-active {
+    @apply bg-gold text-ink border-gold;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition-all active:scale-[0.98];
+    min-height: 44px;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-ink hover:bg-gold/90;
+  }
+  .btn-ghost {
+    @apply btn border border-hairline text-ivory hover:bg-surfaceRaised;
+  }
+}
+
+/* Safe-area padding utilities */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
